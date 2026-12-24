@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import React, { useEffect } from 'react';
 import messaging from '@react-native-firebase/messaging';
-import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
+import notifee, { AndroidImportance } from '@notifee/react-native';
 import { notificationsSetup, onMessageReceived } from './notifications';
 
 // Handle background messages
@@ -79,8 +79,8 @@ import { notificationsSetup, onMessageReceived } from './notifications';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
-  const [data, setData] = React.useState({});
-  const [token, setToken] = React.useState('');
+  const [data] = React.useState({});
+  const [token] = React.useState('');
 
   /*useEffect(() => {
     const setupNotifications = async () => {

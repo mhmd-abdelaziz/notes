@@ -1,0 +1,58 @@
+version: 2.1
+
+executors:
+  node:
+    parameters:
+      size:
+        type: string
+        default: medium
+    docker:
+      - image: cimg/node:24.12
+    resource_class: << parameters.size >>
+    environment:
+      YARN_ENABLE_PROGRESS_BARS: "false"
+      YARN_ENABLE_TELEMETRY: "false"
+
+commands:
+  install:
+    steps:
+      - restore_cache:
+          keys:
+            - yarn-v1-{{ arch }}-{{ checksum "yarn.lock" }}
+            - yarn-v1-{{ arch }}-
+      - run:
+          name: Install dependencies
+          command: yarn install --immutable
+      - save_cache:
+          key: yarn-v1-{{ arch }}-{{ checksum "yarn.lock" }}
+          paths:
+            - ~/.yarn/berry/cache
+
+jobs:
+  lint:
+    executor: node
+    steps:
+      - checkout
+      - install
+      - run:
+          name: Run Oxlint
+          command: yarn lint
+
+  test:
+    executor: node
+    parallelism: 2
+    steps:
+      - checkout
+      - install
+      - run:
+          name: Run tests
+          command: |
+            yarn test
+      - store_test_results:
+          path: test-results
+
+workflows:
+  quality:
+    jobs:
+      - lint
+      - test
