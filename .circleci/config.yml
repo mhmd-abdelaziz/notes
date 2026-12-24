@@ -38,7 +38,26 @@ jobs:
           name: Run Oxlint
           command: yarn lint
 
+  test:
+    executor: node
+    parallelism: 2
+    steps:
+      - checkout
+      - install
+      - run:
+          name: Run tests
+          command: |
+            mkdir -p test-results
+            yarn test:run \
+              --shard=$((CIRCLE_NODE_INDEX + 1))/$CIRCLE_NODE_TOTAL \
+              --reporter=default \
+              --reporter=junit \
+              --outputFile.junit=test-results/junit.xml
+      - store_test_results:
+          path: test-results
+
 workflows:
   quality:
     jobs:
       - lint
+      - test
