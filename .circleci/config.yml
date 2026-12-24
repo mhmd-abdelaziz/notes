@@ -48,7 +48,7 @@ jobs:
           name: Run tests
           command: |
             mkdir -p test-results
-            yarn test:run \
+            yarn test \
               --shard=$((CIRCLE_NODE_INDEX + 1))/$CIRCLE_NODE_TOTAL \
               --reporter=default \
               --reporter=junit \
