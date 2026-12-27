@@ -1,14 +1,26 @@
-steps:
-  - name: Checkout
-    uses: actions/checkout@v6
+name: PR Lint
 
-  - name: Setup Node.js
-    uses: actions/setup-node@v5
-    with:
-      node-version: 22
+on:
+  pull_request:
+    branches:
+      - main
 
-  - name: Install dependencies
-    run: npm ci
+jobs:
+  lint:
+    name: lint
+    runs-on: self-hosted
 
-  - name: Run lint
-    run: npm run lint
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
+        run: npm run lint
